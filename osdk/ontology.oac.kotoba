@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-tasuke
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.cybercrimevictimsupport.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-tasuke")
+  (:iri-base "https://itonami.cloud/ns/cybercrime-victim-support#")
+
+  (class :cybercrime-victim-support/VictimIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:cybercrime-victim-support/DomainGovernedArtifact])
+    (:primary-key :cybercrime-victim-support/entityId)
+    (:required [:cybercrime-victim-support/entityId :cybercrime-victim-support/memberHandle :cybercrime-victim-support/incidentSummary :cybercrime-victim-support/incidentTimestamp :cybercrime-victim-support/reporterTimestamp :cybercrime-victim-support/isUrgent])
+    (:invariant "Every intake must receive exactly one triage assessment before a recovery pathway is assigned.")
+    (:meaning "Governs the transition of a victim intake through triage classification and pathway assignment."))
+
+  (class :cybercrime-victim-support/TriageAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:cybercrime-victim-support/DomainGovernedArtifact])
+    (:primary-key :cybercrime-victim-support/entityId)
+    (:required [:cybercrime-victim-support/entityId :cybercrime-victim-support/severityScore :cybercrime-victim-support/recoveryPathway :cybercrime-victim-support/triageTimestamp :cybercrime-victim-support/isEscalated])
+    (:invariant "An evidence item cannot transition to released status while its parent case remains open.")
+    (:meaning "Manages the lifecycle of evidence items from capture through sealing to potential release."))
+
+  (class :cybercrime-victim-support/EvidenceItem
+    (:extends [:kotoba/Resource])
+    (:implements [:cybercrime-victim-support/DomainGovernedArtifact])
+    (:primary-key :cybercrime-victim-support/entityId)
+    (:required [:cybercrime-victim-support/entityId :cybercrime-victim-support/evidenceType :cybercrime-victim-support/hashDigest :cybercrime-victim-support/capturedTimestamp :cybercrime-victim-support/preservationStatus])
+    (:invariant "A recovery plan cannot be marked completed unless all steps have been individually acknowledged.")
+    (:meaning "Coordinates account restoration steps and tracks completion of recovery plan items."))
+
+  (class :cybercrime-victim-support/SupportCase
+    (:extends [:kotoba/Resource])
+    (:implements [:cybercrime-victim-support/DomainGovernedArtifact])
+    (:primary-key :cybercrime-victim-support/entityId)
+    (:required [:cybercrime-victim-support/entityId :cybercrime-victim-support/caseStatus :cybercrime-victim-support/openedTimestamp :cybercrime-victim-support/closedTimestamp :cybercrime-victim-support/priorityLevel])
+    (:invariant "Platform abuse cases must be routed through triage before any automated platform action is proposed.")
+    (:meaning "Handles cases involving platform-level abuse reporting and remediation routing."))
+
+  (class :cybercrime-victim-support/RecoveryPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:cybercrime-victim-support/DomainGovernedArtifact])
+    (:primary-key :cybercrime-victim-support/entityId)
+    (:required [:cybercrime-victim-support/entityId :cybercrime-victim-support/planType :cybercrime-victim-support/stepCount :cybercrime-victim-support/createdTimestamp :cybercrime-victim-support/isCompleted])
+    (:invariant "A police report draft cannot be marked as submitted unless at least one evidence item is attached.")
+    (:meaning "Manages the drafting, review, and optional submission lifecycle of law-enforcement report drafts."))
+
+  (class :cybercrime-victim-support/PoliceReportDraft
+    (:extends [:kotoba/Resource])
+    (:implements [:cybercrime-victim-support/DomainGovernedArtifact])
+    (:primary-key :cybercrime-victim-support/entityId)
+    (:required [:cybercrime-victim-support/entityId :cybercrime-victim-support/jurisdiction :cybercrime-victim-support/draftTimestamp :cybercrime-victim-support/evidenceCount :cybercrime-victim-support/isSubmitted])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Member-authored draft of a law-enforcement report compiled from case evidence and intake data."))
+
+  (relation :cybercrime-victim-support/caseHasIntake
+    (:from :cybercrime-victim-support/SupportCase)
+    (:to :cybercrime-victim-support/VictimIntake)
+    (:foreign-key :cybercrime-victim-support/entityId))
+
+  (relation :cybercrime-victim-support/intakeHasTriage
+    (:from :cybercrime-victim-support/VictimIntake)
+    (:to :cybercrime-victim-support/TriageAssessment)
+    (:foreign-key :cybercrime-victim-support/entityId))
+
+  (relation :cybercrime-victim-support/caseHasEvidence
+    (:from :cybercrime-victim-support/SupportCase)
+    (:to :cybercrime-victim-support/EvidenceItem)
+    (:foreign-key :cybercrime-victim-support/entityId))
+
+  (relation :cybercrime-victim-support/caseHasRecoveryPlan
+    (:from :cybercrime-victim-support/SupportCase)
+    (:to :cybercrime-victim-support/RecoveryPlan)
+    (:foreign-key :cybercrime-victim-support/entityId))
+
+  (relation :cybercrime-victim-support/caseHasReportDraft
+    (:from :cybercrime-victim-support/SupportCase)
+    (:to :cybercrime-victim-support/PoliceReportDraft)
+    (:foreign-key :cybercrime-victim-support/entityId))
+
+  (action :cybercrime-victim-support/open-support-case
+    (:target :cybercrime-victim-support/SupportCase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new support case from a victim intake record, initializing the case lifecycle."))
+
+  (action :cybercrime-victim-support/run-triage-assessment
+    (:target :cybercrime-victim-support/TriageAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes the triage state machine to classify severity and recommend a recovery pathway."))
+
+  (action :cybercrime-victim-support/preserve-evidence-item
+    (:target :cybercrime-victim-support/EvidenceItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Seals and hashes a digital evidence artifact, linking it to the support case for preservation."))
+
+  (action :cybercrime-victim-support/generate-recovery-plan
+    (:target :cybercrime-victim-support/RecoveryPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produces a step-by-step recovery plan based on the triage pathway and case context."))
+
+  (action :cybercrime-victim-support/draft-police-report
+    (:target :cybercrime-victim-support/PoliceReportDraft)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Compiles evidence and intake data into a member-authored law-enforcement report draft."))
+
+)

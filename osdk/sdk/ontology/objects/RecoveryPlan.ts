@@ -1,0 +1,238 @@
+import type { PropertyDef as $PropertyDef } from '@osdk/client';
+import { $osdkMetadata } from '../../OntologyMetadata.js';
+import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { SupportCase } from './SupportCase.js';
+import type {
+  PropertyKeys as $PropertyKeys,
+  ObjectTypeDefinition as $ObjectTypeDefinition,
+  ObjectMetadata as $ObjectMetadata,
+} from '@osdk/client';
+import type {
+  ObjectSet as $ObjectSet,
+  Osdk as $Osdk,
+  OsdkObject as $OsdkObject,
+  PropertyValueWireToClient as $PropType,
+  SingleLinkAccessor as $SingleLinkAccessor,
+} from '@osdk/client';
+
+export namespace RecoveryPlan {
+  export type PropertyKeys =
+    | 'createdAt'
+    | 'createdTimestamp'
+    | 'egressPermitted'
+    | 'entityId'
+    | 'executionMode'
+    | 'governanceStatus'
+    | 'isCompleted'
+    | 'planType'
+    | 'stepCount'
+    | 'updatedAt'
+    | 'validationDigest';
+
+  export interface Links {
+    readonly parentCase: $SingleLinkAccessor<SupportCase>;
+  }
+
+  export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedTimestamp'
+     */
+    readonly createdTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EgressPermitted'
+     */
+    readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsCompleted'
+     */
+    readonly isCompleted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PlanType'
+     */
+    readonly planType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StepCount'
+     */
+    readonly stepCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
+  }
+  export type StrictProps = Props;
+
+  export interface ObjectSet extends $ObjectSet<RecoveryPlan, RecoveryPlan.ObjectSet> {}
+
+  export type OsdkInstance<
+    OPTIONS extends never | '$rid' = never,
+    K extends keyof RecoveryPlan.Props = keyof RecoveryPlan.Props,
+  > = $Osdk.Instance<RecoveryPlan, OPTIONS, K>;
+
+  /** @deprecated use OsdkInstance */
+  export type OsdkObject<
+    OPTIONS extends never | '$rid' = never,
+    K extends keyof RecoveryPlan.Props = keyof RecoveryPlan.Props,
+  > = OsdkInstance<OPTIONS, K>;
+}
+
+export interface RecoveryPlan extends $ObjectTypeDefinition {
+  osdkMetadata: typeof $osdkMetadata;
+  type: 'object';
+  apiName: 'RecoveryPlan';
+  primaryKeyApiName: 'entityId';
+  primaryKeyType: 'string';
+  __DefinitionMetadata?: {
+    objectSet: RecoveryPlan.ObjectSet;
+    props: RecoveryPlan.Props;
+    linksType: RecoveryPlan.Links;
+    strictProps: RecoveryPlan.StrictProps;
+    requiredProps: 'entityId';
+    apiName: 'RecoveryPlan';
+    description: 'Actionable recovery plan outlining steps for account restoration, identity protection, or platform remediation.';
+    displayName: 'Recovery Plan';
+    icon: {
+      type: 'blueprint';
+      color: '#2D72D2';
+      name: 'cube';
+    };
+    implements: [];
+    interfaceMap: {
+      DomainGovernedArtifact: {};
+    };
+    inverseInterfaceMap: {
+      DomainGovernedArtifact: {};
+    };
+    links: {
+      parentCase: $ObjectMetadata.Link<SupportCase, false>;
+    };
+    pluralDisplayName: '';
+    primaryKeyApiName: 'entityId';
+    primaryKeyType: 'string';
+    properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedTimestamp'
+       */
+      createdTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EgressPermitted'
+       */
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsCompleted'
+       */
+      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PlanType'
+       */
+      planType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StepCount'
+       */
+      stepCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+    };
+    rid: 'ri.RecoveryPlan';
+    status: 'ACTIVE';
+    titleProperty: 'entityId';
+    type: 'object';
+    visibility: undefined;
+  };
+}
+
+export const RecoveryPlan = {
+  type: 'object',
+  apiName: 'RecoveryPlan',
+  osdkMetadata: $osdkMetadata,
+  primaryKeyApiName: 'entityId',
+  primaryKeyType: 'string',
+  internalDoNotUseMetadata: {
+    rid: 'ri.RecoveryPlan',
+  },
+} satisfies RecoveryPlan & { internalDoNotUseMetadata: { rid: string } } as RecoveryPlan;
