@@ -2,7 +2,7 @@
   "actionTypes": {
     "draft-police-report": {
       "apiName": "draft-police-report",
-      "description": "Compiles evidence and intake data into a member-authored law-enforcement report draft.",
+      "description": "Generates a member-authored police report draft from linked intake, triage, and evidence records.",
       "displayName": "Draft Police Report",
       "operations": [
         {
@@ -11,12 +11,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "draftContent": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DraftContent",
           "required": true,
           "typeClasses": []
         },
@@ -44,15 +62,6 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "evidenceCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "EvidenceCount",
           "required": true,
           "typeClasses": []
         },
@@ -136,6 +145,24 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -153,6 +180,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "wordCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "WordCount",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.draft-police-report",
@@ -160,7 +196,7 @@
     },
     "generate-recovery-plan": {
       "apiName": "generate-recovery-plan",
-      "description": "Produces a step-by-step recovery plan based on the triage pathway and case context.",
+      "description": "Produces a step-by-step account recovery plan based on triage assessment and platform identification.",
       "displayName": "Generate Recovery Plan",
       "operations": [
         {
@@ -169,21 +205,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -202,6 +238,15 @@
           },
           "description": "",
           "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "estimatedDuration": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "EstimatedDuration",
           "required": true,
           "typeClasses": []
         },
@@ -276,22 +321,49 @@
           "required": false,
           "typeClasses": []
         },
-        "planType": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PlanType",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "planTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PlanTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "platformName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PlatformName",
           "required": true,
           "typeClasses": []
         },
-        "stepCount": {
+        "recoverySteps": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "StepCount",
+          "displayName": "RecoverySteps",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -318,7 +390,7 @@
     },
     "open-support-case": {
       "apiName": "open-support-case",
-      "description": "Creates a new support case from a victim intake record, initializing the case lifecycle.",
+      "description": "Opens a new support case linked to a victim intake for volunteer-assisted recovery tracking.",
       "displayName": "Open Support Case",
       "operations": [
         {
@@ -327,21 +399,30 @@
         }
       ],
       "parameters": {
+        "assignedVolunteer": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AssignedVolunteer",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "caseStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "CaseStatus",
-          "required": true,
-          "typeClasses": []
-        },
-        "closedTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ClosedTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -434,6 +515,15 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "openedTimestamp": {
           "dataType": {
             "type": "timestamp"
@@ -450,6 +540,24 @@
           "description": "",
           "displayName": "PriorityLevel",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolvedTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ResolvedTimestamp",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -476,7 +584,7 @@
     },
     "preserve-evidence-item": {
       "apiName": "preserve-evidence-item",
-      "description": "Seals and hashes a digital evidence artifact, linking it to the support case for preservation.",
+      "description": "Preserves a digital evidence artifact with integrity digest and chain-of-custody tracking.",
       "displayName": "Preserve Evidence Item",
       "operations": [
         {
@@ -485,12 +593,30 @@
         }
       ],
       "parameters": {
-        "capturedTimestamp": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CapturedTimestamp",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "chainOfCustodyNotes": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ChainOfCustodyNotes",
+          "required": false,
+          "typeClasses": []
+        },
+        "contentDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContentDigest",
           "required": true,
           "typeClasses": []
         },
@@ -592,21 +718,39 @@
             }
           }
         },
-        "hashDigest": {
+        "isVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "HashDigest",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "preservationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PreservationTimestamp",
           "required": true,
           "typeClasses": []
         },
-        "preservationStatus": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PreservationStatus",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -634,7 +778,7 @@
     },
     "run-triage-assessment": {
       "apiName": "run-triage-assessment",
-      "description": "Executes the triage state machine to classify severity and recommend a recovery pathway.",
+      "description": "Executes automated triage on a victim intake record to classify severity and determine routing path.",
       "displayName": "Run Triage Assessment",
       "operations": [
         {
@@ -643,6 +787,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "confidenceLevel": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ConfidenceLevel",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -732,21 +894,39 @@
             }
           }
         },
-        "isEscalated": {
+        "isUrgent": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsEscalated",
+          "displayName": "IsUrgent",
           "required": false,
           "typeClasses": []
         },
-        "recoveryPathway": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RecoveryPathway",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "routingPath": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RoutingPath",
           "required": true,
           "typeClasses": []
         },
@@ -793,117 +973,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-tasuke under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "EvidenceItem": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -912,12 +1084,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentCase",
+          "apiName": "sourceIntake",
           "cardinality": "ONE",
-          "displayName": "parentCase",
+          "displayName": "sourceIntake",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SupportCase.case-has-evidence.EvidenceItem",
-          "objectTypeApiName": "SupportCase",
+          "linkTypeRid": "ri.VictimIntake.has-evidence-item.EvidenceItem",
+          "objectTypeApiName": "VictimIntake",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "supportedReports",
+          "cardinality": "MANY",
+          "displayName": "supportedReports",
+          "linkTypeRid": "ri.EvidenceItem.supports-police-report.PoliceReportDraft",
+          "objectTypeApiName": "PoliceReportDraft",
           "status": "ACTIVE"
         }
       ],
@@ -925,7 +1105,7 @@
         "aliases": [],
         "apiName": "EvidenceItem",
         "datasources": [],
-        "description": "Preserved digital evidence artifact linked to a victim's case for potential law-enforcement referral.",
+        "description": "Preserved digital evidence artifact linked to a victim's case for potential law enforcement referral.",
         "displayName": "Evidence Item",
         "icon": {
           "color": "#2D72D2",
@@ -935,12 +1115,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "capturedTimestamp": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CapturedTimestamp",
-            "rid": "ri.EvidenceItem.capturedTimestamp",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EvidenceItem.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "chainOfCustodyNotes": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ChainOfCustodyNotes",
+            "rid": "ri.EvidenceItem.chainOfCustodyNotes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contentDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContentDigest",
+            "rid": "ri.EvidenceItem.contentDigest",
             "status": {
               "type": "active"
             },
@@ -1019,24 +1223,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hashDigest": {
+          "isVerified": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "HashDigest",
-            "rid": "ri.EvidenceItem.hashDigest",
+            "displayName": "IsVerified",
+            "rid": "ri.EvidenceItem.isVerified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "preservationStatus": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PreservationStatus",
-            "rid": "ri.EvidenceItem.preservationStatus",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EvidenceItem.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "preservationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PreservationTimestamp",
+            "rid": "ri.EvidenceItem.preservationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EvidenceItem.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1077,7 +1305,7 @@
     "PoliceReportDraft": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1086,12 +1314,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentCase",
+          "apiName": "supportingEvidence",
           "cardinality": "ONE",
-          "displayName": "parentCase",
+          "displayName": "supportingEvidence",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SupportCase.case-has-report-draft.PoliceReportDraft",
-          "objectTypeApiName": "SupportCase",
+          "linkTypeRid": "ri.EvidenceItem.supports-police-report.PoliceReportDraft",
+          "objectTypeApiName": "EvidenceItem",
           "status": "ACTIVE"
         }
       ],
@@ -1099,7 +1327,7 @@
         "aliases": [],
         "apiName": "PoliceReportDraft",
         "datasources": [],
-        "description": "Member-authored draft of a law-enforcement report compiled from case evidence and intake data.",
+        "description": "Member-authored draft police report compiled from intake, triage, and evidence records.",
         "displayName": "Police Report Draft",
         "icon": {
           "color": "#2D72D2",
@@ -1109,12 +1337,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PoliceReportDraft.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.PoliceReportDraft.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "draftContent": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DraftContent",
+            "rid": "ri.PoliceReportDraft.draftContent",
             "status": {
               "type": "active"
             },
@@ -1151,18 +1403,6 @@
             },
             "displayName": "EntityId",
             "rid": "ri.PoliceReportDraft.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "evidenceCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "EvidenceCount",
-            "rid": "ri.PoliceReportDraft.evidenceCount",
             "status": {
               "type": "active"
             },
@@ -1217,6 +1457,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PoliceReportDraft.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PoliceReportDraft.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1240,6 +1504,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "wordCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "WordCount",
+            "rid": "ri.PoliceReportDraft.wordCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.PoliceReportDraft",
@@ -1251,7 +1527,7 @@
     "RecoveryPlan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1260,12 +1536,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentCase",
+          "apiName": "sourceAssessment",
           "cardinality": "ONE",
-          "displayName": "parentCase",
+          "displayName": "sourceAssessment",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SupportCase.case-has-recovery-plan.RecoveryPlan",
-          "objectTypeApiName": "SupportCase",
+          "linkTypeRid": "ri.TriageAssessment.generates-recovery-plan.RecoveryPlan",
+          "objectTypeApiName": "TriageAssessment",
           "status": "ACTIVE"
         }
       ],
@@ -1273,7 +1549,7 @@
         "aliases": [],
         "apiName": "RecoveryPlan",
         "datasources": [],
-        "description": "Actionable recovery plan outlining steps for account restoration, identity protection, or platform remediation.",
+        "description": "Generated account recovery plan with step-by-step instructions for restoring compromised accounts.",
         "displayName": "Recovery Plan",
         "icon": {
           "color": "#2D72D2",
@@ -1283,24 +1559,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.RecoveryPlan.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RecoveryPlan.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "createdTimestamp": {
+          "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "CreatedTimestamp",
-            "rid": "ri.RecoveryPlan.createdTimestamp",
+            "displayName": "CreatedAt",
+            "rid": "ri.RecoveryPlan.createdAt",
             "status": {
               "type": "active"
             },
@@ -1325,6 +1601,18 @@
             },
             "displayName": "EntityId",
             "rid": "ri.RecoveryPlan.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "estimatedDuration": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EstimatedDuration",
+            "rid": "ri.RecoveryPlan.estimatedDuration",
             "status": {
               "type": "active"
             },
@@ -1367,24 +1655,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "planType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PlanType",
-            "rid": "ri.RecoveryPlan.planType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RecoveryPlan.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "stepCount": {
+          "planTimestamp": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "StepCount",
-            "rid": "ri.RecoveryPlan.stepCount",
+            "displayName": "PlanTimestamp",
+            "rid": "ri.RecoveryPlan.planTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "platformName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PlatformName",
+            "rid": "ri.RecoveryPlan.platformName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recoverySteps": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RecoverySteps",
+            "rid": "ri.RecoveryPlan.recoverySteps",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RecoveryPlan.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1425,7 +1749,7 @@
     "SupportCase": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1434,35 +1758,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "intakeRecords",
-          "cardinality": "MANY",
-          "displayName": "intakeRecords",
-          "linkTypeRid": "ri.SupportCase.case-has-intake.VictimIntake",
+          "apiName": "trackedIntake",
+          "cardinality": "ONE",
+          "displayName": "trackedIntake",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.VictimIntake.tracked-by-support-case.SupportCase",
           "objectTypeApiName": "VictimIntake",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "evidenceItems",
-          "cardinality": "MANY",
-          "displayName": "evidenceItems",
-          "linkTypeRid": "ri.SupportCase.case-has-evidence.EvidenceItem",
-          "objectTypeApiName": "EvidenceItem",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "recoveryPlans",
-          "cardinality": "MANY",
-          "displayName": "recoveryPlans",
-          "linkTypeRid": "ri.SupportCase.case-has-recovery-plan.RecoveryPlan",
-          "objectTypeApiName": "RecoveryPlan",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "reportDrafts",
-          "cardinality": "MANY",
-          "displayName": "reportDrafts",
-          "linkTypeRid": "ri.SupportCase.case-has-report-draft.PoliceReportDraft",
-          "objectTypeApiName": "PoliceReportDraft",
           "status": "ACTIVE"
         }
       ],
@@ -1470,7 +1771,7 @@
         "aliases": [],
         "apiName": "SupportCase",
         "datasources": [],
-        "description": "Top-level case record aggregating all activities, evidence, and recovery plans for a single victim.",
+        "description": "Open support case tracking a victim's recovery journey from intake through resolution.",
         "displayName": "Support Case",
         "icon": {
           "color": "#2D72D2",
@@ -1480,24 +1781,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "caseStatus": {
+          "assignedVolunteer": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CaseStatus",
-            "rid": "ri.SupportCase.caseStatus",
+            "displayName": "AssignedVolunteer",
+            "rid": "ri.SupportCase.assignedVolunteer",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "closedTimestamp": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ClosedTimestamp",
-            "rid": "ri.SupportCase.closedTimestamp",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SupportCase.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "caseStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CaseStatus",
+            "rid": "ri.SupportCase.caseStatus",
             "status": {
               "type": "active"
             },
@@ -1564,6 +1877,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SupportCase.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "openedTimestamp": {
             "dataType": {
               "type": "timestamp"
@@ -1582,6 +1907,30 @@
             },
             "displayName": "PriorityLevel",
             "rid": "ri.SupportCase.priorityLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SupportCase.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resolvedTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ResolvedTimestamp",
+            "rid": "ri.SupportCase.resolvedTimestamp",
             "status": {
               "type": "active"
             },
@@ -1622,7 +1971,7 @@
     "TriageAssessment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1631,12 +1980,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentIntake",
+          "apiName": "sourceIntake",
           "cardinality": "ONE",
-          "displayName": "parentIntake",
+          "displayName": "sourceIntake",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.VictimIntake.intake-has-triage.TriageAssessment",
+          "linkTypeRid": "ri.VictimIntake.has-triage-assessment.TriageAssessment",
           "objectTypeApiName": "VictimIntake",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "recoveryPlans",
+          "cardinality": "MANY",
+          "displayName": "recoveryPlans",
+          "linkTypeRid": "ri.TriageAssessment.generates-recovery-plan.RecoveryPlan",
+          "objectTypeApiName": "RecoveryPlan",
           "status": "ACTIVE"
         }
       ],
@@ -1644,7 +2001,7 @@
         "aliases": [],
         "apiName": "TriageAssessment",
         "datasources": [],
-        "description": "Automated or manual triage classification of a victim intake based on severity and recovery pathway.",
+        "description": "Automated triage classification of a victim intake record determining urgency and routing path.",
         "displayName": "Triage Assessment",
         "icon": {
           "color": "#2D72D2",
@@ -1654,6 +2011,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TriageAssessment.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "confidenceLevel": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ConfidenceLevel",
+            "rid": "ri.TriageAssessment.confidenceLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1714,24 +2095,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEscalated": {
+          "isUrgent": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsEscalated",
-            "rid": "ri.TriageAssessment.isEscalated",
+            "displayName": "IsUrgent",
+            "rid": "ri.TriageAssessment.isUrgent",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recoveryPathway": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RecoveryPathway",
-            "rid": "ri.TriageAssessment.recoveryPathway",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TriageAssessment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TriageAssessment.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "routingPath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RoutingPath",
+            "rid": "ri.TriageAssessment.routingPath",
             "status": {
               "type": "active"
             },
@@ -1796,7 +2201,7 @@
     "VictimIntake": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1805,20 +2210,45 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentCase",
-          "cardinality": "ONE",
-          "displayName": "parentCase",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SupportCase.case-has-intake.VictimIntake",
+          "apiName": "triageAssessments",
+          "cardinality": "MANY",
+          "displayName": "triageAssessments",
+          "linkTypeRid": "ri.VictimIntake.has-triage-assessment.TriageAssessment",
+          "objectTypeApiName": "TriageAssessment",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "evidenceItems",
+          "cardinality": "MANY",
+          "displayName": "evidenceItems",
+          "linkTypeRid": "ri.VictimIntake.has-evidence-item.EvidenceItem",
+          "objectTypeApiName": "EvidenceItem",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "supportCases",
+          "cardinality": "MANY",
+          "displayName": "supportCases",
+          "linkTypeRid": "ri.VictimIntake.tracked-by-support-case.SupportCase",
           "objectTypeApiName": "SupportCase",
           "status": "ACTIVE"
         },
         {
-          "apiName": "triageAssessments",
-          "cardinality": "MANY",
-          "displayName": "triageAssessments",
-          "linkTypeRid": "ri.VictimIntake.intake-has-triage.TriageAssessment",
-          "objectTypeApiName": "TriageAssessment",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.cybercrime-victim-support-to-repository-anchor.VictimIntake",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.cybercrime-victim-support-to-canonical-parent.VictimIntake",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1826,8 +2256,8 @@
         "aliases": [],
         "apiName": "VictimIntake",
         "datasources": [],
-        "description": "Initial record capturing a member's cybercrime victimization report and contact details.",
-        "displayName": "Victim Intake Record",
+        "description": "Initial record of a member's cybercrime victim report, capturing incident details and contact information.",
+        "displayName": "Victim Intake",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1836,6 +2266,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VictimIntake.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contactEmail": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContactEmail",
+            "rid": "ri.VictimIntake.contactEmail",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1896,6 +2350,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "incidentDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "IncidentDate",
+            "rid": "ri.VictimIntake.incidentDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "incidentSummary": {
             "dataType": {
               "type": "string"
@@ -1908,24 +2374,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "incidentTimestamp": {
+          "intakeTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "IncidentTimestamp",
-            "rid": "ri.VictimIntake.incidentTimestamp",
+            "displayName": "IntakeTimestamp",
+            "rid": "ri.VictimIntake.intakeTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isUrgent": {
+          "isMinor": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsUrgent",
-            "rid": "ri.VictimIntake.isUrgent",
+            "displayName": "IsMinor",
+            "rid": "ri.VictimIntake.isMinor",
             "status": {
               "type": "active"
             },
@@ -1944,12 +2410,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reporterTimestamp": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ReporterTimestamp",
-            "rid": "ri.VictimIntake.reporterTimestamp",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VictimIntake.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VictimIntake.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1986,54 +2464,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "cybercrimeVictimSupportGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "cybercrimeVictimSupportGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.cybercrime-victim-support-to-repository-anchor.VictimIntake",
+          "objectTypeApiName": "VictimIntake",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "cybercrimeVictimSupportDomainItems",
+          "cardinality": "MANY",
+          "displayName": "cybercrimeVictimSupportDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.cybercrime-victim-support-to-canonical-parent.VictimIntake",
+          "objectTypeApiName": "VictimIntake",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiTasuke",
-    "description": "Ontology for member-authored cybercrime-victim recovery support covering intake, triage, evidence preservation, document drafting, and account recovery workflows.",
-    "displayName": "Tasuke Cybercrime Victim Support Ontology",
+    "description": "Ontology for member-authored cybercrime-victim recovery support covering intake, triage, evidence preservation, document drafting, and account recovery without adjudication.",
+    "displayName": "Tasuke (助) — Cybercrime Victim Recovery Support",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tasuke-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

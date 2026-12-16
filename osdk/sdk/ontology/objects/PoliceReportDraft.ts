@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SupportCase } from './SupportCase.js';
+import type { EvidenceItem } from './EvidenceItem.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +17,45 @@ import type {
 
 export namespace PoliceReportDraft {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'draftContent'
     | 'draftTimestamp'
     | 'egressPermitted'
     | 'entityId'
-    | 'evidenceCount'
     | 'executionMode'
     | 'governanceStatus'
     | 'isSubmitted'
     | 'jurisdiction'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'wordCount';
 
   export interface Links {
-    readonly parentCase: $SingleLinkAccessor<SupportCase>;
+    readonly supportingEvidence: $SingleLinkAccessor<EvidenceItem>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DraftContent'
+     */
+    readonly draftContent: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +74,6 @@ export namespace PoliceReportDraft {
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'EvidenceCount'
-     */
-    readonly evidenceCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -91,6 +101,18 @@ export namespace PoliceReportDraft {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -100,6 +122,12 @@ export namespace PoliceReportDraft {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WordCount'
+     */
+    readonly wordCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +158,7 @@ export interface PoliceReportDraft extends $ObjectTypeDefinition {
     strictProps: PoliceReportDraft.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PoliceReportDraft';
-    description: 'Member-authored draft of a law-enforcement report compiled from case evidence and intake data.';
+    description: 'Member-authored draft police report compiled from intake, triage, and evidence records.';
     displayName: 'Police Report Draft';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface PoliceReportDraft extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentCase: $ObjectMetadata.Link<SupportCase, false>;
+      supportingEvidence: $ObjectMetadata.Link<EvidenceItem, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +182,21 @@ export interface PoliceReportDraft extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DraftContent'
+       */
+      draftContent: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,12 +215,6 @@ export interface PoliceReportDraft extends $ObjectTypeDefinition {
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EvidenceCount'
-       */
-      evidenceCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,6 +242,18 @@ export interface PoliceReportDraft extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -217,6 +263,12 @@ export interface PoliceReportDraft extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WordCount'
+       */
+      wordCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.PoliceReportDraft';
     status: 'ACTIVE';

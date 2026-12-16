@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SupportCase } from './SupportCase.js';
+import type { TriageAssessment } from './TriageAssessment.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +17,39 @@ import type {
 
 export namespace RecoveryPlan {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'createdTimestamp'
     | 'egressPermitted'
     | 'entityId'
+    | 'estimatedDuration'
     | 'executionMode'
     | 'governanceStatus'
     | 'isCompleted'
-    | 'planType'
-    | 'stepCount'
+    | 'ontologyVerificationState'
+    | 'planTimestamp'
+    | 'platformName'
+    | 'recoverySteps'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentCase: $SingleLinkAccessor<SupportCase>;
+    readonly sourceAssessment: $SingleLinkAccessor<TriageAssessment>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CreatedTimestamp'
+     *   display name: 'CreatedAt'
      */
-    readonly createdTimestamp: $PropType['timestamp'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -58,6 +62,12 @@ export namespace RecoveryPlan {
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EstimatedDuration'
+     */
+    readonly estimatedDuration: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +89,33 @@ export namespace RecoveryPlan {
     /**
      *   property status: active
      *
-     *   display name: 'PlanType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly planType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StepCount'
+     *   display name: 'PlanTimestamp'
      */
-    readonly stepCount: $PropType['integer'] | undefined;
+    readonly planTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PlatformName'
+     */
+    readonly platformName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RecoverySteps'
+     */
+    readonly recoverySteps: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface RecoveryPlan extends $ObjectTypeDefinition {
     strictProps: RecoveryPlan.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RecoveryPlan';
-    description: 'Actionable recovery plan outlining steps for account restoration, identity protection, or platform remediation.';
+    description: 'Generated account recovery plan with step-by-step instructions for restoring compromised accounts.';
     displayName: 'Recovery Plan';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface RecoveryPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentCase: $ObjectMetadata.Link<SupportCase, false>;
+      sourceAssessment: $ObjectMetadata.Link<TriageAssessment, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,15 +182,15 @@ export interface RecoveryPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CreatedTimestamp'
+       *   display name: 'CreatedAt'
        */
-      createdTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,6 +203,12 @@ export interface RecoveryPlan extends $ObjectTypeDefinition {
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EstimatedDuration'
+       */
+      estimatedDuration: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +230,33 @@ export interface RecoveryPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PlanType'
+       *   display name: 'OntologyVerificationState'
        */
-      planType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StepCount'
+       *   display name: 'PlanTimestamp'
        */
-      stepCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      planTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PlatformName'
+       */
+      platformName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RecoverySteps'
+       */
+      recoverySteps: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

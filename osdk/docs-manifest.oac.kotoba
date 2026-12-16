@@ -1,0 +1,54 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-tasuke
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.cybercrimevictimsupport.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-tasuke")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 7)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 657)
+    (:md/sha256 "98be9df885da880b1bb6ef706e597d6610f8a8b5e2b453d9a84aac7751dc9203"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 375)
+    (:md/sha256 "8a6d6125d8f7f0f571e4a49563f9466b7de5d78d7106260420707de0417e3b88"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 435)
+    (:md/sha256 "2f76142dc9e166601f2cabdb5a3ec774abb365e883a6dd093a8968b67a359636"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "browser/DEPLOY.md")
+    (:md/role :doc)
+    (:md/bytes 3048)
+    (:md/sha256 "4d6873eb25938cb03a39903f928024b521f4b665354b4000c68a42b2206b507a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "browser/MIGRATION.md")
+    (:md/role :doc)
+    (:md/bytes 521)
+    (:md/sha256 "76d4eaef70a813c4990be502d41cc02e47120168f82aa3c1ddd026a43f3b1d20"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "browser/PORT.md")
+    (:md/role :doc)
+    (:md/bytes 5104)
+    (:md/sha256 "f9659d0460ab90d98deb8391f05e56a6593f1534e86f02491f227e30cdb96c0c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "browser/README.md")
+    (:md/role :readme)
+    (:md/bytes 6022)
+    (:md/sha256 "43fe7d8f885eab0295e3ccfb142467cdc8b33ccc02b9db8e8802139e7ba2ca4a"))
+
+)

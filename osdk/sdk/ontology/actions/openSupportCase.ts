@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace openSupportCase {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    assignedVolunteer: {
+      displayName: 'AssignedVolunteer';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     caseStatus: {
       displayName: 'CaseStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    closedTimestamp: {
-      displayName: 'ClosedTimestamp';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,6 +59,12 @@ export namespace openSupportCase {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     openedTimestamp: {
       displayName: 'OpenedTimestamp';
       multiplicity: false;
@@ -64,6 +76,18 @@ export namespace openSupportCase {
       multiplicity: false;
       nullable: true;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    resolvedTimestamp: {
+      displayName: 'ResolvedTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,12 +104,14 @@ export namespace openSupportCase {
   };
 
   /**
-   * Creates a new support case from a victim intake record, initializing the case lifecycle.
+   * Opens a new support case linked to a victim intake for volunteer-assisted recovery tracking.
    */
   export interface Params {
-    readonly caseStatus: ActionParam.PrimitiveType<'string'>;
+    readonly assignedVolunteer?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly closedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly caseStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,9 +123,15 @@ export namespace openSupportCase {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly openedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly priorityLevel?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resolvedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace openSupportCase {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new support case from a victim intake record, initializing the case lifecycle.
+     * Opens a new support case linked to a victim intake for volunteer-assisted recovery tracking.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: openSupportCase.Params,
@@ -124,28 +156,32 @@ export namespace openSupportCase {
 }
 
 /**
- * Creates a new support case from a victim intake record, initializing the case lifecycle.
+ * Opens a new support case linked to a victim intake for volunteer-assisted recovery tracking.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [assignedVolunteer]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} caseStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} closedTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} openedTimestamp
  * @param {ActionParam.PrimitiveType<"integer">} [priorityLevel]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} resolvedTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface openSupportCase extends ActionDefinition<openSupportCase.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'openSupportCase';
-    description: 'Creates a new support case from a victim intake record, initializing the case lifecycle.';
+    description: 'Opens a new support case linked to a victim intake for volunteer-assisted recovery tracking.';
     displayName: 'Open Support Case';
     modifiedEntities: {
       SupportCase: {

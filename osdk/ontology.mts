@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,74 +34,119 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-tasuke under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objVictimIntake = defineObject({
   apiName: "VictimIntake",
-  displayName: "Victim Intake Record",
-  pluralDisplayName: "Victim Intake Records",
-  description: "Initial record capturing a member's cybercrime victimization report and contact details.",
+  displayName: "Victim Intake",
+  pluralDisplayName: "Victim Intakes",
+  description: "Initial record of a member's cybercrime victim report, capturing incident details and contact information.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    memberHandle: str(),
     incidentSummary: str(),
-    incidentTimestamp: ts(),
-    reporterTimestamp: ts(),
-    isUrgent: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    incidentDate: ts(),
+    memberHandle: str(),
+    contactEmail: str(),
+    isMinor: bool(),
+    intakeTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,20 +156,24 @@ export const objTriageAssessment = defineObject({
   apiName: "TriageAssessment",
   displayName: "Triage Assessment",
   pluralDisplayName: "Triage Assessments",
-  description: "Automated or manual triage classification of a victim intake based on severity and recovery pathway.",
+  description: "Automated triage classification of a victim intake record determining urgency and routing path.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     severityScore: int(),
-    recoveryPathway: str(),
+    routingPath: str(),
     triageTimestamp: ts(),
-    isEscalated: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isUrgent: bool(),
+    confidenceLevel: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -131,66 +183,24 @@ export const objEvidenceItem = defineObject({
   apiName: "EvidenceItem",
   displayName: "Evidence Item",
   pluralDisplayName: "Evidence Items",
-  description: "Preserved digital evidence artifact linked to a victim's case for potential law-enforcement referral.",
+  description: "Preserved digital evidence artifact linked to a victim's case for potential law enforcement referral.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     evidenceType: str(),
-    hashDigest: str(),
-    capturedTimestamp: ts(),
-    preservationStatus: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSupportCase = defineObject({
-  apiName: "SupportCase",
-  displayName: "Support Case",
-  pluralDisplayName: "Support Cases",
-  description: "Top-level case record aggregating all activities, evidence, and recovery plans for a single victim.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    caseStatus: str(),
-    openedTimestamp: ts(),
-    closedTimestamp: ts(),
-    priorityLevel: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objRecoveryPlan = defineObject({
-  apiName: "RecoveryPlan",
-  displayName: "Recovery Plan",
-  pluralDisplayName: "Recovery Plans",
-  description: "Actionable recovery plan outlining steps for account restoration, identity protection, or platform remediation.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    planType: str(),
-    stepCount: int(),
-    createdTimestamp: ts(),
-    isCompleted: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    preservationTimestamp: ts(),
+    contentDigest: str(),
+    chainOfCustodyNotes: str(),
+    isVerified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -200,50 +210,85 @@ export const objPoliceReportDraft = defineObject({
   apiName: "PoliceReportDraft",
   displayName: "Police Report Draft",
   pluralDisplayName: "Police Report Drafts",
-  description: "Member-authored draft of a law-enforcement report compiled from case evidence and intake data.",
+  description: "Member-authored draft police report compiled from intake, triage, and evidence records.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    draftContent: str(),
     jurisdiction: str(),
     draftTimestamp: ts(),
-    evidenceCount: int(),
     isSubmitted: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    wordCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkCaseHasIntake = defineLink({
-  apiName: "caseHasIntake",
-  one: {
-    object: objSupportCase,
-    metadata: {
-      apiName: "intakeRecords",
-      displayName: "intakeRecords",
-      pluralDisplayName: "intakeRecords",
-      visibility: "NORMAL",
-    },
+export const objRecoveryPlan = defineObject({
+  apiName: "RecoveryPlan",
+  displayName: "Recovery Plan",
+  pluralDisplayName: "Recovery Plans",
+  description: "Generated account recovery plan with step-by-step instructions for restoring compromised accounts.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    platformName: str(),
+    recoverySteps: str(),
+    estimatedDuration: int(),
+    planTimestamp: ts(),
+    isCompleted: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
-  toMany: {
-    object: objVictimIntake,
-    metadata: {
-      apiName: "parentCase",
-      displayName: "parentCase",
-      pluralDisplayName: "parentCase",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
 });
 
-export const linkIntakeHasTriage = defineLink({
-  apiName: "intakeHasTriage",
+export const objSupportCase = defineObject({
+  apiName: "SupportCase",
+  displayName: "Support Case",
+  pluralDisplayName: "Support Cases",
+  description: "Open support case tracking a victim's recovery journey from intake through resolution.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    caseStatus: str(),
+    openedTimestamp: ts(),
+    resolvedTimestamp: ts(),
+    assignedVolunteer: str(),
+    priorityLevel: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkHasTriageAssessment = defineLink({
+  apiName: "hasTriageAssessment",
   one: {
     object: objVictimIntake,
     metadata: {
@@ -256,19 +301,19 @@ export const linkIntakeHasTriage = defineLink({
   toMany: {
     object: objTriageAssessment,
     metadata: {
-      apiName: "parentIntake",
-      displayName: "parentIntake",
-      pluralDisplayName: "parentIntake",
+      apiName: "sourceIntake",
+      displayName: "sourceIntake",
+      pluralDisplayName: "sourceIntake",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCaseHasEvidence = defineLink({
-  apiName: "caseHasEvidence",
+export const linkHasEvidenceItem = defineLink({
+  apiName: "hasEvidenceItem",
   one: {
-    object: objSupportCase,
+    object: objVictimIntake,
     metadata: {
       apiName: "evidenceItems",
       displayName: "evidenceItems",
@@ -279,19 +324,42 @@ export const linkCaseHasEvidence = defineLink({
   toMany: {
     object: objEvidenceItem,
     metadata: {
-      apiName: "parentCase",
-      displayName: "parentCase",
-      pluralDisplayName: "parentCase",
+      apiName: "sourceIntake",
+      displayName: "sourceIntake",
+      pluralDisplayName: "sourceIntake",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCaseHasRecoveryPlan = defineLink({
-  apiName: "caseHasRecoveryPlan",
+export const linkSupportsPoliceReport = defineLink({
+  apiName: "supportsPoliceReport",
   one: {
-    object: objSupportCase,
+    object: objEvidenceItem,
+    metadata: {
+      apiName: "supportedReports",
+      displayName: "supportedReports",
+      pluralDisplayName: "supportedReports",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPoliceReportDraft,
+    metadata: {
+      apiName: "supportingEvidence",
+      displayName: "supportingEvidence",
+      pluralDisplayName: "supportingEvidence",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkGeneratesRecoveryPlan = defineLink({
+  apiName: "generatesRecoveryPlan",
+  one: {
+    object: objTriageAssessment,
     metadata: {
       apiName: "recoveryPlans",
       displayName: "recoveryPlans",
@@ -302,67 +370,94 @@ export const linkCaseHasRecoveryPlan = defineLink({
   toMany: {
     object: objRecoveryPlan,
     metadata: {
-      apiName: "parentCase",
-      displayName: "parentCase",
-      pluralDisplayName: "parentCase",
+      apiName: "sourceAssessment",
+      displayName: "sourceAssessment",
+      pluralDisplayName: "sourceAssessment",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCaseHasReportDraft = defineLink({
-  apiName: "caseHasReportDraft",
+export const linkTrackedBySupportCase = defineLink({
+  apiName: "trackedBySupportCase",
   one: {
-    object: objSupportCase,
+    object: objVictimIntake,
     metadata: {
-      apiName: "reportDrafts",
-      displayName: "reportDrafts",
-      pluralDisplayName: "reportDrafts",
+      apiName: "supportCases",
+      displayName: "supportCases",
+      pluralDisplayName: "supportCases",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objPoliceReportDraft,
+    object: objSupportCase,
     metadata: {
-      apiName: "parentCase",
-      displayName: "parentCase",
-      pluralDisplayName: "parentCase",
+      apiName: "trackedIntake",
+      displayName: "trackedIntake",
+      pluralDisplayName: "trackedIntake",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const actionOpenSupportCase = defineCreateObjectAction({
-  objectType: objSupportCase,
-  apiName: "open-support-case",
-  displayName: "Open Support Case",
-  description: "Creates a new support case from a victim intake record, initializing the case lifecycle.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    caseStatus: reqStr(),
-    openedTimestamp: reqTs(),
-    closedTimestamp: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "cybercrimeVictimSupportToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "cybercrimeVictimSupportGovernedRecords",
+      displayName: "cybercrimeVictimSupportGovernedRecords",
+      pluralDisplayName: "cybercrimeVictimSupportGovernedRecords",
+      visibility: "NORMAL",
+    },
   },
+  toMany: {
+    object: objVictimIntake,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "cybercrimeVictimSupportToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "cybercrimeVictimSupportDomainItems",
+      displayName: "cybercrimeVictimSupportDomainItems",
+      pluralDisplayName: "cybercrimeVictimSupportDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objVictimIntake,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRunTriageAssessment = defineCreateObjectAction({
   objectType: objTriageAssessment,
   apiName: "run-triage-assessment",
   displayName: "Run Triage Assessment",
-  description: "Executes the triage state machine to classify severity and recommend a recovery pathway.",
+  description: "Executes automated triage on a victim intake record to classify severity and determine routing path.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     severityScore: reqInt(),
-    recoveryPathway: reqStr(),
+    routingPath: reqStr(),
     triageTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -376,32 +471,13 @@ export const actionPreserveEvidenceItem = defineCreateObjectAction({
   objectType: objEvidenceItem,
   apiName: "preserve-evidence-item",
   displayName: "Preserve Evidence Item",
-  description: "Seals and hashes a digital evidence artifact, linking it to the support case for preservation.",
+  description: "Preserves a digital evidence artifact with integrity digest and chain-of-custody tracking.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     evidenceType: reqStr(),
-    hashDigest: reqStr(),
-    capturedTimestamp: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionGenerateRecoveryPlan = defineCreateObjectAction({
-  objectType: objRecoveryPlan,
-  apiName: "generate-recovery-plan",
-  displayName: "Generate Recovery Plan",
-  description: "Produces a step-by-step recovery plan based on the triage pathway and case context.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    planType: reqStr(),
-    stepCount: reqInt(),
-    createdTimestamp: reqTs(),
+    preservationTimestamp: reqTs(),
+    contentDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -414,13 +490,51 @@ export const actionDraftPoliceReport = defineCreateObjectAction({
   objectType: objPoliceReportDraft,
   apiName: "draft-police-report",
   displayName: "Draft Police Report",
-  description: "Compiles evidence and intake data into a member-authored law-enforcement report draft.",
+  description: "Generates a member-authored police report draft from linked intake, triage, and evidence records.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    draftContent: reqStr(),
     jurisdiction: reqStr(),
     draftTimestamp: reqTs(),
-    evidenceCount: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionGenerateRecoveryPlan = defineCreateObjectAction({
+  objectType: objRecoveryPlan,
+  apiName: "generate-recovery-plan",
+  displayName: "Generate Recovery Plan",
+  description: "Produces a step-by-step account recovery plan based on triage assessment and platform identification.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    platformName: reqStr(),
+    recoverySteps: reqStr(),
+    estimatedDuration: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionOpenSupportCase = defineCreateObjectAction({
+  objectType: objSupportCase,
+  apiName: "open-support-case",
+  displayName: "Open Support Case",
+  description: "Opens a new support case linked to a victim intake for volunteer-assisted recovery tracking.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    caseStatus: reqStr(),
+    openedTimestamp: reqTs(),
+    resolvedTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

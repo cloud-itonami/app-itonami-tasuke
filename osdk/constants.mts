@@ -2,9 +2,31 @@ export const REPO_FULL_NAME = "cloud-itonami/app-itonami-tasuke" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-tasuke-v1" as const;
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.cybercrimevictimsupport" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiTasuke" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Tasuke Cybercrime Victim Support Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for member-authored cybercrime-victim recovery support covering intake, triage, evidence preservation, document drafting, and account recovery workflows." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_DISPLAY_NAME = "Tasuke (助) — Cybercrime Victim Recovery Support" as const;
+export const ONTOLOGY_SUMMARY = "Ontology for member-authored cybercrime-victim recovery support covering intake, triage, evidence preservation, document drafting, and account recovery without adjudication." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "cybercrimeVictimSupportToRepositoryAnchor",
+    "fromObject": "VictimIntake",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "cybercrimeVictimSupportToCanonicalParent",
+    "fromObject": "VictimIntake",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
 export const SDK_PACKAGE_NAME = "@itonami/cybercrime-victim-support-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -20,15 +42,11 @@ export const OBJECT_TYPE_PRIMARY_KEYS = {
   "VictimIntake": "entityId",
   "TriageAssessment": "entityId",
   "EvidenceItem": "entityId",
-  "SupportCase": "entityId",
+  "PoliceReportDraft": "entityId",
   "RecoveryPlan": "entityId",
-  "PoliceReportDraft": "entityId"
+  "SupportCase": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
-  "open-support-case": {
-    "objectType": "SupportCase",
-    "primaryKey": "entityId"
-  },
   "run-triage-assessment": {
     "objectType": "TriageAssessment",
     "primaryKey": "entityId"
@@ -37,12 +55,16 @@ export const ACTION_BINDINGS = {
     "objectType": "EvidenceItem",
     "primaryKey": "entityId"
   },
+  "draft-police-report": {
+    "objectType": "PoliceReportDraft",
+    "primaryKey": "entityId"
+  },
   "generate-recovery-plan": {
     "objectType": "RecoveryPlan",
     "primaryKey": "entityId"
   },
-  "draft-police-report": {
-    "objectType": "PoliceReportDraft",
+  "open-support-case": {
+    "objectType": "SupportCase",
     "primaryKey": "entityId"
   }
 } as const;

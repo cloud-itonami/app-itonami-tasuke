@@ -2,9 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { VictimIntake } from './VictimIntake.js';
-import type { EvidenceItem } from './EvidenceItem.js';
-import type { RecoveryPlan } from './RecoveryPlan.js';
-import type { PoliceReportDraft } from './PoliceReportDraft.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,38 +17,45 @@ import type {
 
 export namespace SupportCase {
   export type PropertyKeys =
+    | 'assignedVolunteer'
+    | 'canonicalTargetId'
     | 'caseStatus'
-    | 'closedTimestamp'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'openedTimestamp'
     | 'priorityLevel'
+    | 'repositoryAnchorId'
+    | 'resolvedTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly evidenceItems: EvidenceItem.ObjectSet;
-    readonly intakeRecords: VictimIntake.ObjectSet;
-    readonly recoveryPlans: RecoveryPlan.ObjectSet;
-    readonly reportDrafts: PoliceReportDraft.ObjectSet;
+    readonly trackedIntake: $SingleLinkAccessor<VictimIntake>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CaseStatus'
+     *   display name: 'AssignedVolunteer'
      */
-    readonly caseStatus: $PropType['string'] | undefined;
+    readonly assignedVolunteer: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ClosedTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly closedTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CaseStatus'
+     */
+    readonly caseStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,6 +89,12 @@ export namespace SupportCase {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OpenedTimestamp'
      */
     readonly openedTimestamp: $PropType['timestamp'] | undefined;
@@ -94,6 +104,18 @@ export namespace SupportCase {
      *   display name: 'PriorityLevel'
      */
     readonly priorityLevel: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResolvedTimestamp'
+     */
+    readonly resolvedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -136,7 +158,7 @@ export interface SupportCase extends $ObjectTypeDefinition {
     strictProps: SupportCase.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SupportCase';
-    description: 'Top-level case record aggregating all activities, evidence, and recovery plans for a single victim.';
+    description: "Open support case tracking a victim's recovery journey from intake through resolution.";
     displayName: 'Support Case';
     icon: {
       type: 'blueprint';
@@ -145,16 +167,13 @@ export interface SupportCase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      evidenceItems: $ObjectMetadata.Link<EvidenceItem, true>;
-      intakeRecords: $ObjectMetadata.Link<VictimIntake, true>;
-      recoveryPlans: $ObjectMetadata.Link<RecoveryPlan, true>;
-      reportDrafts: $ObjectMetadata.Link<PoliceReportDraft, true>;
+      trackedIntake: $ObjectMetadata.Link<VictimIntake, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -163,15 +182,21 @@ export interface SupportCase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CaseStatus'
+       *   display name: 'AssignedVolunteer'
        */
-      caseStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      assignedVolunteer: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ClosedTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      closedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CaseStatus'
+       */
+      caseStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,6 +230,12 @@ export interface SupportCase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OpenedTimestamp'
        */
       openedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -214,6 +245,18 @@ export interface SupportCase extends $ObjectTypeDefinition {
        *   display name: 'PriorityLevel'
        */
       priorityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResolvedTimestamp'
+       */
+      resolvedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

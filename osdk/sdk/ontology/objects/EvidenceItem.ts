@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SupportCase } from './SupportCase.js';
+import type { VictimIntake } from './VictimIntake.js';
+import type { PoliceReportDraft } from './PoliceReportDraft.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +18,46 @@ import type {
 
 export namespace EvidenceItem {
   export type PropertyKeys =
-    | 'capturedTimestamp'
+    | 'canonicalTargetId'
+    | 'chainOfCustodyNotes'
+    | 'contentDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'evidenceType'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hashDigest'
-    | 'preservationStatus'
+    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'preservationTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentCase: $SingleLinkAccessor<SupportCase>;
+    readonly sourceIntake: $SingleLinkAccessor<VictimIntake>;
+    readonly supportedReports: PoliceReportDraft.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapturedTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capturedTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ChainOfCustodyNotes'
+     */
+    readonly chainOfCustodyNotes: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContentDigest'
+     */
+    readonly contentDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +97,27 @@ export namespace EvidenceItem {
     /**
      *   property status: active
      *
-     *   display name: 'HashDigest'
+     *   display name: 'IsVerified'
      */
-    readonly hashDigest: $PropType['string'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PreservationStatus'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly preservationStatus: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PreservationTimestamp'
+     */
+    readonly preservationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +160,7 @@ export interface EvidenceItem extends $ObjectTypeDefinition {
     strictProps: EvidenceItem.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EvidenceItem';
-    description: "Preserved digital evidence artifact linked to a victim's case for potential law-enforcement referral.";
+    description: "Preserved digital evidence artifact linked to a victim's case for potential law enforcement referral.";
     displayName: 'Evidence Item';
     icon: {
       type: 'blueprint';
@@ -139,13 +169,14 @@ export interface EvidenceItem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentCase: $ObjectMetadata.Link<SupportCase, false>;
+      sourceIntake: $ObjectMetadata.Link<VictimIntake, false>;
+      supportedReports: $ObjectMetadata.Link<PoliceReportDraft, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +185,21 @@ export interface EvidenceItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CapturedTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      capturedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ChainOfCustodyNotes'
+       */
+      chainOfCustodyNotes: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContentDigest'
+       */
+      contentDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +239,27 @@ export interface EvidenceItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HashDigest'
+       *   display name: 'IsVerified'
        */
-      hashDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PreservationStatus'
+       *   display name: 'OntologyVerificationState'
        */
-      preservationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PreservationTimestamp'
+       */
+      preservationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
