@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { VictimIntake } from './VictimIntake.js';
+import type { RecoveryPlan } from './RecoveryPlan.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,40 @@ import type {
 
 export namespace TriageAssessment {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'confidenceLevel'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEscalated'
-    | 'recoveryPathway'
+    | 'isUrgent'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'routingPath'
     | 'severityScore'
     | 'triageTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentIntake: $SingleLinkAccessor<VictimIntake>;
+    readonly recoveryPlans: RecoveryPlan.ObjectSet;
+    readonly sourceIntake: $SingleLinkAccessor<VictimIntake>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConfidenceLevel'
+     */
+    readonly confidenceLevel: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -67,15 +85,27 @@ export namespace TriageAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'IsEscalated'
+     *   display name: 'IsUrgent'
      */
-    readonly isEscalated: $PropType['boolean'] | undefined;
+    readonly isUrgent: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecoveryPathway'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recoveryPathway: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RoutingPath'
+     */
+    readonly routingPath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +160,7 @@ export interface TriageAssessment extends $ObjectTypeDefinition {
     strictProps: TriageAssessment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TriageAssessment';
-    description: 'Automated or manual triage classification of a victim intake based on severity and recovery pathway.';
+    description: 'Automated triage classification of a victim intake record determining urgency and routing path.';
     displayName: 'Triage Assessment';
     icon: {
       type: 'blueprint';
@@ -139,18 +169,31 @@ export interface TriageAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentIntake: $ObjectMetadata.Link<VictimIntake, false>;
+      recoveryPlans: $ObjectMetadata.Link<RecoveryPlan, true>;
+      sourceIntake: $ObjectMetadata.Link<VictimIntake, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConfidenceLevel'
+       */
+      confidenceLevel: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,15 +227,27 @@ export interface TriageAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEscalated'
+       *   display name: 'IsUrgent'
        */
-      isEscalated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isUrgent: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecoveryPathway'
+       *   display name: 'OntologyVerificationState'
        */
-      recoveryPathway: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RoutingPath'
+       */
+      routingPath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

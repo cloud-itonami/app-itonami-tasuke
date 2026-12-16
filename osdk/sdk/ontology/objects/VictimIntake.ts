@@ -1,8 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SupportCase } from './SupportCase.js';
 import type { TriageAssessment } from './TriageAssessment.js';
+import type { EvidenceItem } from './EvidenceItem.js';
+import type { SupportCase } from './SupportCase.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +21,44 @@ import type {
 
 export namespace VictimIntake {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'contactEmail'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'incidentDate'
     | 'incidentSummary'
-    | 'incidentTimestamp'
-    | 'isUrgent'
+    | 'intakeTimestamp'
+    | 'isMinor'
     | 'memberHandle'
-    | 'reporterTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentCase: $SingleLinkAccessor<SupportCase>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly evidenceItems: EvidenceItem.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly supportCases: SupportCase.ObjectSet;
     readonly triageAssessments: TriageAssessment.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContactEmail'
+     */
+    readonly contactEmail: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,21 +92,27 @@ export namespace VictimIntake {
     /**
      *   property status: active
      *
+     *   display name: 'IncidentDate'
+     */
+    readonly incidentDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'IncidentSummary'
      */
     readonly incidentSummary: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IncidentTimestamp'
+     *   display name: 'IntakeTimestamp'
      */
-    readonly incidentTimestamp: $PropType['timestamp'] | undefined;
+    readonly intakeTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsUrgent'
+     *   display name: 'IsMinor'
      */
-    readonly isUrgent: $PropType['boolean'] | undefined;
+    readonly isMinor: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +122,15 @@ export namespace VictimIntake {
     /**
      *   property status: active
      *
-     *   display name: 'ReporterTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reporterTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,8 +173,8 @@ export interface VictimIntake extends $ObjectTypeDefinition {
     strictProps: VictimIntake.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VictimIntake';
-    description: "Initial record capturing a member's cybercrime victimization report and contact details.";
-    displayName: 'Victim Intake Record';
+    description: "Initial record of a member's cybercrime victim report, capturing incident details and contact information.";
+    displayName: 'Victim Intake';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +182,34 @@ export interface VictimIntake extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentCase: $ObjectMetadata.Link<SupportCase, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      evidenceItems: $ObjectMetadata.Link<EvidenceItem, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      supportCases: $ObjectMetadata.Link<SupportCase, true>;
       triageAssessments: $ObjectMetadata.Link<TriageAssessment, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContactEmail'
+       */
+      contactEmail: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,21 +243,27 @@ export interface VictimIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IncidentDate'
+       */
+      incidentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'IncidentSummary'
        */
       incidentSummary: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IncidentTimestamp'
+       *   display name: 'IntakeTimestamp'
        */
-      incidentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      intakeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsUrgent'
+       *   display name: 'IsMinor'
        */
-      isUrgent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isMinor: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +273,15 @@ export interface VictimIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReporterTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      reporterTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

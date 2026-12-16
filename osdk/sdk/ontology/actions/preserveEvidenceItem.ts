@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace preserveEvidenceItem {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    capturedTimestamp: {
-      displayName: 'CapturedTimestamp';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    chainOfCustodyNotes: {
+      displayName: 'ChainOfCustodyNotes';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    contentDigest: {
+      displayName: 'ContentDigest';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,14 +65,26 @@ export namespace preserveEvidenceItem {
       nullable: false;
       type: 'string';
     };
-    hashDigest: {
-      displayName: 'HashDigest';
+    isVerified: {
+      displayName: 'IsVerified';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    preservationStatus: {
-      displayName: 'PreservationStatus';
+    preservationTimestamp: {
+      displayName: 'PreservationTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -80,10 +104,14 @@ export namespace preserveEvidenceItem {
   };
 
   /**
-   * Seals and hashes a digital evidence artifact, linking it to the support case for preservation.
+   * Preserves a digital evidence artifact with integrity digest and chain-of-custody tracking.
    */
   export interface Params {
-    readonly capturedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly chainOfCustodyNotes?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly contentDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,9 +125,13 @@ export namespace preserveEvidenceItem {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hashDigest: ActionParam.PrimitiveType<'string'>;
+    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly preservationStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly preservationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace preserveEvidenceItem {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Seals and hashes a digital evidence artifact, linking it to the support case for preservation.
+     * Preserves a digital evidence artifact with integrity digest and chain-of-custody tracking.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: preserveEvidenceItem.Params,
@@ -124,28 +156,32 @@ export namespace preserveEvidenceItem {
 }
 
 /**
- * Seals and hashes a digital evidence artifact, linking it to the support case for preservation.
+ * Preserves a digital evidence artifact with integrity digest and chain-of-custody tracking.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} capturedTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [chainOfCustodyNotes]
+ * @param {ActionParam.PrimitiveType<"string">} contentDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} evidenceType
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} hashDigest
- * @param {ActionParam.PrimitiveType<"string">} [preservationStatus]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} preservationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface preserveEvidenceItem extends ActionDefinition<preserveEvidenceItem.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'preserveEvidenceItem';
-    description: 'Seals and hashes a digital evidence artifact, linking it to the support case for preservation.';
+    description: 'Preserves a digital evidence artifact with integrity digest and chain-of-custody tracking.';
     displayName: 'Preserve Evidence Item';
     modifiedEntities: {
       EvidenceItem: {
